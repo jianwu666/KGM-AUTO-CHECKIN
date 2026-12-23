@@ -20,6 +20,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: 切换到保活分支
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/keepalive; then
+            git checkout -B keepalive origin/keepalive
+          else
+            git checkout -b keepalive
+          fi
+
       - name: 更新保活时间戳
         run: |
           mkdir -p .github
@@ -47,6 +55,6 @@ jobs:
             echo "无变更"
           else
             git commit -m "chore: keepalive at $(date -u +'%Y-%m-%d')"
-            git push
+            git push origin keepalive
             echo "保活提交成功"
           fi
